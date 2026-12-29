@@ -31,7 +31,7 @@ El frame «Portfolio — Final» no tiene variables, estilos ni componentes, per
 | Tema | Decisión | Motivo |
 | --- | --- | --- |
 | Framework | [Astro 7.5], salida estática, sin adaptador | No hay nada que calcular en servidor |
-| Entorno | Node 24 y TypeScript 7 | `@astrojs/check`  |
+| Entorno | Node 24 y TypeScript 6 | `@astrojs/check` todavía no admite TypeScript 7 |
 | CSS | Nativo: `@layer`, nesting, subgrid y container queries | Sin Tailwind ni Sass. El CSS también es muestra de tu trabajo |
 | Navegadores | Baseline 2025; lo más nuevo, solo como mejora progresiva | El sitio funciona entero sin esas mejoras |
 | JavaScript | Solo el índice activo, la rejilla con Shift+G y el menú móvil | Objetivo: menos de 10 KB comprimidos |
