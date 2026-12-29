@@ -14,5 +14,6 @@ Necesita Node 24 (`nvm use`).
 | --- | --- |
 | `npm run dev` | Servidor de desarrollo |
 | `npm run check` | Comprueba los tipos |
+| `npm run lint:css` | Revisa el CSS |
 | `npm run build` | Comprueba los tipos y genera `dist/` |
 | `npm run preview` | Sirve `dist/` |
