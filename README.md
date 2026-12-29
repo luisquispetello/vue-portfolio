@@ -17,3 +17,4 @@ Necesita Node 24 (`nvm use`).
 | `npm run lint:css` | Revisa el CSS |
 | `npm run build` | Comprueba los tipos y genera `dist/` |
 | `npm run preview` | Sirve `dist/` |
+| `npm run test:e2e` | Pruebas con Playwright y axe |
