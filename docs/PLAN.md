@@ -287,7 +287,7 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 
 **Cierre:** a 1440 px coincide con el Figma. Funciona a 360, 768 y 1920 px, con teclado y con zoom al 200 %.
 
-**Estado, 1 de enero de 2027:** código terminado y probado en Chromium y Firefox. Falta que apruebes la home.
+**Estado, 1 de enero de 2027:** fase cerrada, con la home aprobada. Queda pendiente iterar el diseño del menú móvil.
 
 **Decisiones tomadas o cambiadas en esta fase:**
 
@@ -330,7 +330,8 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 
 - [x] Inglés en `/` y español en `/es/`. Confirmado el 29 de diciembre de 2026.
 - [x] Home en móvil: se resuelve directamente en código, en la fase 3.
-- [ ] Dibujar la página de un caso o iterarla en código. Antes de la fase 4.
+- [x] Página de un caso: se resuelve directamente en código, en la fase 4.
+- [ ] Rediseñar el menú móvil; el actual funciona, pero no convence. Antes de la fase 5.
 - [ ] Elegir dos o tres proyectos reales y comprobar qué es confidencial. Antes de la fase 4.
 - [ ] Escribir tu biografía y tu estado laboral. Antes de la fase 4.
 - [ ] Confirmar que Shift+G muestra la rejilla; lo deduzco del Figma. Antes de la fase 5.
