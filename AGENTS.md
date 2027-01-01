@@ -40,6 +40,7 @@ This project's Baseline target is Baseline 2025. Lo que quede fuera solo se usa 
 - El movimiento se declara dentro de `@media (prefers-reduced-motion: no-preference)`. El estado por defecto es el final y visible.
 - Ningún texto depende del scroll para poder leerse.
 - Sin librerías de animación.
+- La skill `transitions-dev` sirve de referencia, no para pegar tal cual: no copies `_root.css` ni sus clases `t-*`, y adapta cada receta a las reglas de arriba.
 
 ## JavaScript y TypeScript
 
