@@ -9,6 +9,7 @@ Sitio Astro 7 estático, en inglés (`/`) y español (`/es/`). El plan completo 
 - Si el plan y el diseño se contradicen, pregunta. No inventes textos, datos ni proyectos.
 - No añadas dependencias sin explicar por qué no basta la plataforma web o Astro.
 - Para HTML, CSS o JavaScript de cliente, consulta primero la skill `modern-web-guidance`.
+- Si la skill no aclara la sintaxis o la compatibilidad, consulta el MCP `mdn`, no la memoria. No incluyas datos del proyecto en las búsquedas.
 - Para la API de Astro, consulta el MCP `astro-docs`, no la memoria.
 
 This project's Baseline target is Baseline 2025. Lo que quede fuera solo se usa como mejora progresiva, con `@supports` y una alternativa que funcione.

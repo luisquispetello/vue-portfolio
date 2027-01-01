@@ -9,6 +9,13 @@
       "figma": {
         "type": "remote",
         "url": "http://127.0.0.1:3845/mcp"
+      },
+      "mdn": {
+        "type": "remote",
+        "url": "https://mcp.mdn.mozilla.net/",
+        "headers": {
+          "X-Moz-1st-Party-Data-Opt-Out": "1"
+        }
       }
     }
   }
