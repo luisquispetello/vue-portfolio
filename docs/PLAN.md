@@ -209,6 +209,10 @@ He probado la instalación en una carpeta vacía. La deja en `.agents/skills`, u
 | `AGENTS.md` | Tus reglas de tokens, componentes, movimiento y código | Fase 1; ya está redactado |
 | [MCP de Astro](https://docs.astro.build/en/guides/build-with-ai/) | Documentación de Astro al día | Fase 1 |
 | MCP de Figma | Leer el diseño desde OpenCode | Opcional |
+| `transitions-dev` | Recetas de transiciones, solo como referencia. Su licencia impide subirla al repositorio | Fase 5; ya instalada |
+| `fix-layout-shift`, de Emil Kowalski | Encontrar y corregir saltos de diseño | Fase 3; ya instalada |
+| `improve-animations`, de Emil Kowalski | Revisar el movimiento y que se pueda interrumpir | Instalar en la fase 5 |
+| `web-design-guidelines`, de Vercel | Revisión final de interfaz | Instalar en la fase 6 |
 
 El MCP de Astro se añade en `opencode.json`. Esta es la forma de [OpenCode 2](https://opencode.ai/docs/mcp-servers.md). La [página de Astro](https://docs.astro.build/en/guides/build-with-ai/) muestra la anterior, con el servidor directamente dentro de `mcp`:
 
@@ -265,7 +269,7 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 
 **Cierre:** apruebas la guía de estilo comparándola con el Figma. Ningún componente contiene valores sueltos de color, tamaño o duración.
 
-**Estado, 1 de enero de 2027:** código terminado. Falta que apruebes la guía de estilo.
+**Estado, 1 de enero de 2027:** fase cerrada, con la guía de estilo aprobada.
 
 **Decisiones tomadas o cambiadas en esta fase:**
 
@@ -314,7 +318,8 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 ## Lo que tienes que decidir o preparar
 
 - [x] Inglés en `/` y español en `/es/`. Confirmado el 29 de diciembre de 2026.
-- [ ] Dibujar la home en móvil y la página de un caso, o iterarlas directamente en código. Antes de las fases 3 y 4.
+- [x] Home en móvil: se resuelve directamente en código, en la fase 3.
+- [ ] Dibujar la página de un caso o iterarla en código. Antes de la fase 4.
 - [ ] Elegir dos o tres proyectos reales y comprobar qué es confidencial. Antes de la fase 4.
 - [ ] Escribir tu biografía y tu estado laboral. Antes de la fase 4.
 - [ ] Confirmar que Shift+G muestra la rejilla; lo deduzco del Figma. Antes de la fase 5.
