@@ -1,32 +1,62 @@
 ---
+import { Picture } from "astro:assets";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { dictionaries, type Locale } from "../i18n";
+import { workPath, type Work } from "../utils/work";
 import DisplayText from "./DisplayText.astro";
 import MetaList from "./MetaList.astro";
-import type { Dictionary } from "../i18n/en";
 
 interface Props {
-  t: Dictionary["work"];
-  project: Dictionary["work"]["projects"][number];
+  lang: Locale;
+  work: Work;
 }
 
-const { t, project } = Astro.props;
+const { lang, work } = Astro.props;
+const { slug, data } = work;
+const t = dictionaries[lang].work;
 ---
 
 <article class="project">
   <div class="row">
     <div class="cover">
-      <DisplayText as="h3">{project.title}</DisplayText>
-      <div class="image"></div>
+      <DisplayText as="h3">{data.title}</DisplayText>
+      <div class="image">
+        {
+          !data.confidential && (
+            <Picture
+              src={data.cover}
+              alt={data.coverAlt}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              widths={[480, 800, 1200]}
+              sizes="(width >= 64rem) 32vw, (width >= 40rem) 48vw, 92vw"
+            />
+          )
+        }
+      </div>
     </div>
     <div class="details">
       <MetaList
         variant="stacked"
         items={[
-          { label: t.role, value: project.role },
-          { label: t.date, value: project.date },
-          { label: t.description, value: project.description },
+          { label: t.role, value: data.role },
+          ...(data.date === null
+            ? []
+            : [{ label: t.date, value: String(data.date) }]),
+          { label: t.description, value: data.summary },
         ]}
       />
-      <p class="view">{t.viewProject}</p>
+      {
+        !data.confidential && (
+          <a
+            class="view"
+            href={getRelativeLocaleUrl(lang, workPath(slug))}
+            aria-label={`${t.viewProject}: ${data.title}`}
+          >
+            {t.viewProject}
+          </a>
+        )
+      }
     </div>
   </div>
 </article>
@@ -34,6 +64,7 @@ const { t, project } = Astro.props;
 <style>
   @layer components {
     .project {
+      position: relative;
       container-type: inline-size;
     }
 
@@ -44,24 +75,51 @@ const { t, project } = Astro.props;
 
     .cover {
       display: grid;
+      align-content: start;
       gap: var(--space-xs);
     }
 
     .image {
       aspect-ratio: 4 / 3;
       background: var(--color-placeholder);
+      overflow: clip;
+    }
+
+    .image :global(picture) {
+      display: contents;
+    }
+
+    .image :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
     }
 
     .details {
       display: flex;
       flex-direction: column;
       gap: var(--space-m);
+      align-items: start;
       justify-content: space-between;
     }
 
     .view {
-      text-box: trim-both cap alphabetic;
+      display: inline-flex;
+      align-items: end;
+      min-block-size: var(--size-target);
+      text-decoration: none;
       text-transform: uppercase;
+
+      /* Toda la fila lleva al caso, con un solo enlace */
+      &::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+      }
+    }
+
+    .project:hover .view {
+      text-decoration: underline;
     }
 
     /* Con dos columnas iguales, la segunda cae en la columna 9 de la rejilla */

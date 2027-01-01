@@ -1,5 +1,8 @@
 ---
+import { Picture } from "astro:assets";
+import portrait from "../assets/work/sartorial-class/apprentice.webp";
 import { dictionaries, type Locale } from "../i18n";
+import { shareImages } from "../i18n/share";
 import Base from "../layouts/Base.astro";
 import DisplayText from "./DisplayText.astro";
 import MetaList from "./MetaList.astro";
@@ -7,6 +10,7 @@ import MobileMenu from "./MobileMenu.astro";
 import ProjectRow from "./ProjectRow.astro";
 import SectionLabel from "./SectionLabel.astro";
 import SideIndex from "./SideIndex.astro";
+import { getWork } from "../utils/work";
 
 interface Props {
   lang: Locale;
@@ -14,12 +18,18 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = dictionaries[lang];
+const works = await getWork(lang);
+const items = Object.entries(t.sections).map(([id, label]) => ({ id, label }));
 ---
 
-<Base lang={lang} title={t.siteTitle}>
+<Base
+  lang={lang}
+  title={t.siteTitle}
+  meta={{ description: t.siteDescription, path: "", image: shareImages[lang] }}
+>
   <Fragment slot="header">
-    <SideIndex lang={lang} />
-    <MobileMenu lang={lang} />
+    <SideIndex lang={lang} items={items} />
+    <MobileMenu lang={lang} items={items} />
   </Fragment>
 
   <div class="grid">
@@ -39,9 +49,9 @@ const t = dictionaries[lang];
           <SectionLabel id="work-label">{t.sections.work}</SectionLabel>
         </div>
         {
-          t.work.projects.map((project) => (
+          works.map((work) => (
             <div class="full">
-              <ProjectRow t={t.work} project={project} />
+              <ProjectRow lang={lang} work={work} />
             </div>
           ))
         }
@@ -82,7 +92,16 @@ const t = dictionaries[lang];
             <DisplayText>{t.contact.title}</DisplayText>
           </div>
         </div>
-        <div class="second portrait"></div>
+        <div class="second portrait">
+          <Picture
+            src={portrait}
+            alt={t.contact.portraitAlt}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={[360, 557, 771]}
+            sizes="(width >= 64rem) 45vw, (width >= 40rem) 70vw, 140vw"
+          />
+        </div>
         <div class="first links">
           <MetaList
             variant="split"
@@ -115,12 +134,6 @@ const t = dictionaries[lang];
 
 <style>
   @layer components {
-    .content {
-      display: grid;
-      grid-column: 1 / -1;
-      grid-template-columns: subgrid;
-    }
-
     .hero-title,
     .full,
     .first,
@@ -185,7 +198,17 @@ const t = dictionaries[lang];
 
     .portrait {
       aspect-ratio: 1;
-      background: var(--color-placeholder);
+      overflow: clip;
+    }
+
+    .portrait :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .portrait :global(picture) {
+      display: contents;
     }
 
     .closing {
@@ -235,10 +258,6 @@ const t = dictionaries[lang];
     }
 
     @media (width >= 64rem) {
-      .content {
-        grid-column: 5 / -1;
-      }
-
       .hero-title {
         grid-column: 1 / span 6;
       }

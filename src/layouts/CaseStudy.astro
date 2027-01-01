@@ -1,0 +1,167 @@
+---
+import { render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import DisplayText from "../components/DisplayText.astro";
+import Figure from "../components/Figure.astro";
+import MetaList from "../components/MetaList.astro";
+import MobileMenu from "../components/MobileMenu.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import SideIndex from "../components/SideIndex.astro";
+import { dictionaries, type Locale } from "../i18n";
+import { workPath, type getWorkPaths } from "../utils/work";
+import Base from "./Base.astro";
+
+type PathProps = Awaited<ReturnType<typeof getWorkPaths>>[number]["props"];
+
+interface Props extends PathProps {
+  lang: Locale;
+}
+
+const { lang, work, next } = Astro.props;
+const { data, entry, slug } = work;
+const t = dictionaries[lang];
+const path = workPath(slug);
+
+const { Content, headings } = await render(entry);
+const items = [
+  { id: "overview", label: t.work.overview },
+  ...headings
+    .filter(({ depth }) => depth === 2)
+    .map(({ slug: id, text: label }) => ({ id, label })),
+];
+---
+
+<Base
+  lang={lang}
+  title={`${data.title} | ${t.name}`}
+  meta={{ description: data.summary, path, image: data.cover }}
+>
+  <Fragment slot="header">
+    <SideIndex lang={lang} items={items} path={path} />
+    <MobileMenu lang={lang} items={items} path={path} />
+  </Fragment>
+
+  <div class="grid">
+    <article class="content case">
+      <header class="intro">
+        <DisplayText as="h1">{data.title}</DisplayText>
+        <p class="summary">{data.summary}</p>
+        <MetaList
+          items={[
+            { label: t.work.role, value: data.role },
+            ...(data.date === null
+              ? []
+              : [{ label: t.work.date, value: String(data.date) }]),
+          ]}
+        />
+      </header>
+
+      <div class="wide">
+        <Figure src={data.cover} alt={data.coverAlt} priority />
+      </div>
+
+      <section class="overview" id="overview" aria-labelledby="overview-label">
+        <SectionLabel id="overview-label">{t.work.overview}</SectionLabel>
+        <MetaList
+          variant="stacked"
+          items={[
+            { label: t.work.problem, value: data.problem },
+            { label: t.work.decision, value: data.decision },
+            { label: t.work.result, value: data.result },
+          ]}
+        />
+      </section>
+
+      <div class="subgrid prose">
+        <Content />
+      </div>
+
+      <nav class="wide next" aria-labelledby="next-label">
+        <SectionLabel id="next-label">{t.work.next}</SectionLabel>
+        <a href={getRelativeLocaleUrl(lang, workPath(next.slug))}>
+          <DisplayText size="giant">{next.data.title}</DisplayText>
+        </a>
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<style>
+  @layer components {
+    .case {
+      row-gap: var(--space-xl);
+      padding-block: var(--space-2xl) var(--space-l);
+    }
+
+    .intro,
+    .overview,
+    .wide {
+      grid-column: 1 / -1;
+      min-inline-size: 0;
+    }
+
+    .intro,
+    .overview,
+    .next {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-l);
+    }
+
+    .summary {
+      font-size: var(--text-lead);
+    }
+
+    .prose {
+      row-gap: var(--space-m);
+      font-size: var(--text-body);
+    }
+
+    .prose > :global(*) {
+      grid-column: 1 / -1;
+      min-inline-size: 0;
+    }
+
+    .prose > :global(:is(h2, h3)) {
+      text-wrap: balance;
+      scroll-margin-block-start: var(--space-l);
+    }
+
+    .prose > :global(h2) {
+      margin-block-start: var(--space-xl);
+      font-size: var(--text-title);
+      font-weight: var(--weight-display);
+      line-height: var(--leading-display);
+    }
+
+    .prose > :global(h3) {
+      margin-block: var(--space-s) calc(var(--space-s) * -1);
+      font-size: var(--text-lead);
+    }
+
+    .prose > :global(figure) {
+      margin-block: var(--space-l);
+    }
+
+    .next {
+      padding-block-start: var(--space-2xl);
+    }
+
+    .next a {
+      text-decoration: none;
+    }
+
+    @media (width >= 64rem) {
+      .case {
+        padding-block-start: calc(
+          var(--size-index-offset) + var(--space-2xs)
+        );
+      }
+
+      .intro,
+      .prose > :global(:not(figure)) {
+        grid-column: 1 / span 6;
+      }
+    }
+  }
+</style>
