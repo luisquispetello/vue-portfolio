@@ -1,0 +1,63 @@
+---
+title: Sartorial Class
+summary: Una academia online que enseña sastrería artesanal. La llevé desde la idea hasta el lanzamiento, pasando por la investigación.
+role: Diseño UX y UI, creación de un producto desde cero
+date: null
+order: 1
+draft: false
+confidential: false
+cover: ../../../assets/work/sartorial-class/web.webp
+coverAlt: Varias páginas de la web de Sartorial Class, con el catálogo de cursos y la página de un curso.
+problem: Para aprender sastrería artesanal hay que encontrar un sastre dispuesto a enseñar o pagar una de las pocas escuelas especializadas.
+decision: Lanzar una suscripción mensual barata con unos pocos videotutoriales, en lugar de grabar cursos completos sin saber si alguien los necesitaba.
+result: Una web de suscripción en la que cualquiera puede ver todos los cursos y los suscriptores acceden a los vídeos y comentarios.
+---
+
+import Figure from "../../../components/Figure.astro";
+import apprentice from "../../../assets/work/sartorial-class/apprentice.webp";
+import main from "../../../assets/work/sartorial-class/main.webp";
+import mobile from "../../../assets/work/sartorial-class/mobile.webp";
+
+## El reto
+
+La idea de una academia de sastrería online surgió hablando con mi maestro sastre mientras trabajábamos en el taller.
+
+Hay dos formas de aprender sastrería artesanal. Una es empezar como aprendiz, algo dificilísimo, porque la mayoría de los sastres veteranos no quiere enseñar sus técnicas a nadie. La otra es estudiar en una academia especializada, pero hay muy pocas, solo una en España, y son caras.
+
+<Figure src={apprentice} alt="Luis cose una prenda a mano, sentado en un taller de sastrería." caption="Yo, de aprendiz" />
+
+## Investigación
+
+Para asegurarme de que el problema era real, hice una investigación básica con Google Trends, revisé otras academias de sastrería online y entrevisté a mis compañeros de sastrería. De ahí salieron tres perfiles.
+
+### El aprendiz
+
+Quiere aprender todas las técnicas tradicionales y trabajar en una sastrería. Su problema: muchos sastres no aceptan aprendices nuevos.
+
+### El profesional
+
+Ya trabaja en diseño de moda y quiere aprender técnicas de sastrería para mejorar su oficio. Su problema: las escuelas de sastrería son muy caras, más de 400 € al mes.
+
+### El aficionado
+
+Cose por afición y quiere hacerse su propia ropa. Su problema: no puede viajar, y las escuelas están en la capital o en otros países.
+
+Las encuestas también mostraron que lo primero que la gente quiere aprender es a cortar y coser una chaqueta a medida, así que los cursos debían centrarse en eso.
+
+## Decisión clave
+
+El primer planteamiento fue grabar tutoriales completos sobre cómo hacer un traje y venderlos en una landing page. Eso suponía producir vídeos largos sin saber si alguien los necesitaba.
+
+Una web de suscripción era mejor solución. Podíamos empezar con unos pocos tutoriales a un precio mensual muy bajo, ver si gustaban y, si no, recoger opiniones e iterar. El usuario consigue contenido de mucho valor por poco dinero y el creador valida la idea.
+
+<Figure src={main} alt="Página de inicio de Sartorial Class en escritorio y móvil, con un traje azul y el botón para suscribirse." />
+
+## La web
+
+La web es sencilla y eficaz. La página de inicio muestra todos los cursos, para que se vea desde el principio todo lo que se ofrece. Sigue el modelo de las plataformas de streaming, que dejan ver el catálogo entero antes de suscribirse.
+
+Cualquiera puede leer el contenido, pero los vídeos y comentarios son solo para suscriptores. Esto también ayuda al SEO, porque Google puede indexarlo todo.
+
+<Figure src={mobile} alt="Pantallas móviles de Sartorial Class: inicio, lista de cursos, página de un curso y registro." />
+
+Puedes verla en uso en Loom: [escritorio, 2:36](https://www.loom.com/share/93a9a3faebda4d1cb864974f70176ac4) y [móvil, 0:59](https://www.loom.com/share/0bf0806923c34d4387a5d1e487cf6f58).
