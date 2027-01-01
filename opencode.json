@@ -5,6 +5,10 @@
       "astro-docs": {
         "type": "remote",
         "url": "https://mcp.docs.astro.build/mcp"
+      },
+      "figma": {
+        "type": "remote",
+        "url": "http://127.0.0.1:3845/mcp"
       }
     }
   }
