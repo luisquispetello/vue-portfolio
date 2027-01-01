@@ -11,6 +11,11 @@ export default {
       { ignoreAtRules: ["media", "supports", "container", "layer"] },
     ],
     "selector-max-id": 0,
+    // `:global()` es de Astro.
+    "selector-pseudo-class-no-unknown": [
+      true,
+      { ignorePseudoClasses: ["global"] },
+    ],
 
     // Los valores sueltos solo pueden vivir en tokens.css.
     "color-no-hex": true,

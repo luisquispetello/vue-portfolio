@@ -1,0 +1,52 @@
+---
+import { dictionaries, type Locale } from "../i18n";
+import IndexNav from "./IndexNav.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="side-index">
+  <div class="identity">
+    <p>LUIS.RUN</p>
+    <p class="job">{dictionaries[lang].jobTitle}</p>
+  </div>
+  <IndexNav lang={lang} />
+</div>
+
+<style>
+  @layer components {
+    .side-index {
+      display: none;
+    }
+
+    .job {
+      color: var(--color-text-muted);
+    }
+
+    @media (width >= 64rem) {
+      .side-index {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: var(--grid-margin);
+        overflow-y: auto;
+      }
+
+      /* El hueco hasta el índice, descontado el margen superior */
+      .identity {
+        flex: 0 0 calc(var(--size-index-offset) - var(--grid-margin));
+      }
+
+      .side-index > :global(.languages) {
+        margin-block-start: auto;
+      }
+    }
+  }
+</style>

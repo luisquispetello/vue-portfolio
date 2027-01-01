@@ -1,4 +1,8 @@
 @layer base {
+  html {
+    scroll-padding-block-start: var(--size-bar);
+  }
+
   body {
     min-block-size: 100svb;
     background: var(--color-bg) url("../assets/noise.png") 0 0 /

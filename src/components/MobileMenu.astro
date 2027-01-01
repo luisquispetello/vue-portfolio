@@ -1,0 +1,83 @@
+---
+import { dictionaries, type Locale } from "../i18n";
+import IndexNav from "./IndexNav.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionaries[lang];
+---
+
+<div class="bar">
+  <p>LUIS.RUN <span class="job">{t.jobTitle}</span></p>
+  <button type="button" popovertarget="mobile-menu">{t.menu}</button>
+</div>
+<div class="menu" id="mobile-menu" popover>
+  <IndexNav lang={lang} />
+</div>
+
+<script>
+  import "../scripts/mobile-menu";
+</script>
+
+<style>
+  @layer components {
+    .bar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      block-size: var(--size-bar);
+      padding-inline: var(--grid-margin);
+      background: var(--color-bg);
+    }
+
+    .job {
+      margin-inline-start: var(--space-2xs);
+      color: var(--color-text-muted);
+    }
+
+    button {
+      min-block-size: var(--size-target);
+      padding: var(--space-2xs) var(--space-xs);
+      border: var(--border-thin) solid var(--color-border);
+      background: none;
+      color: inherit;
+      font: inherit;
+      line-height: var(--leading-display);
+      cursor: pointer;
+    }
+
+    .menu {
+      inset: var(--size-bar) 0 auto;
+      inline-size: auto;
+      max-block-size: calc(100dvb - var(--size-bar));
+      padding: var(--space-m) var(--grid-margin);
+      border: 0;
+      border-block-end: var(--border-thin) solid var(--color-grid);
+      background: var(--color-bg);
+      color: inherit;
+      overflow-y: auto;
+
+      &:popover-open {
+        display: grid;
+        gap: var(--space-m);
+      }
+    }
+
+    .menu :global(.sections a) {
+      min-block-size: var(--space-l);
+    }
+
+    @media (width >= 64rem) {
+      .bar,
+      .menu:popover-open {
+        display: none;
+      }
+    }
+  }
+</style>

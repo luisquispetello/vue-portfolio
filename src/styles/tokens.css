@@ -18,6 +18,7 @@
     --color-focus: var(--bone-100);
     --color-border: var(--bone-100);
     --color-grid: var(--bone-100-a10);
+    --color-placeholder: var(--bone-100-a10);
     --gradient-display: linear-gradient(
       95deg,
       var(--bone-100) 33%,
@@ -57,6 +58,8 @@
     --size-target: 1.5rem; /* 24: objetivo táctil mínimo */
     --size-meta-label: 6.375rem; /* 102 */
     --size-measure: 21.25rem; /* 340: párrafo a 13 px */
+    --size-bar: 3.5rem; /* 56: barra superior hasta 1023 px */
+    --size-index-offset: min(31svh, 17.5rem); /* 280 en una ventana de 900 */
     --border-thin: 1px;
     --focus-width: 2px;
     --focus-offset: 4px;
@@ -86,6 +89,7 @@
   @media (width >= 64rem) {
     :root {
       --grid-columns: 12;
+      --size-bar: 0rem;
     }
   }
 }

@@ -1,0 +1,78 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { dictionaries, localeNames, type Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionaries[lang];
+const sections = Object.entries(t.sections);
+const locales = Object.entries(localeNames) as [Locale, string][];
+---
+
+<nav class="sections" aria-label={t.sectionsLabel}>
+  <ol role="list">
+    {
+      sections.map(([id, label]) => (
+        <li>
+          <a href={`#${id}`}>{label}</a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<nav class="languages" aria-label={t.languageLabel}>
+  <ul role="list">
+    {
+      locales.map(([locale, name]) => (
+        <li>
+          <a
+            href={getRelativeLocaleUrl(locale)}
+            hreflang={locale}
+            lang={locale}
+            aria-current={locale === lang ? "true" : undefined}
+          >
+            {name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  @layer components {
+    ol {
+      counter-reset: section -1;
+    }
+
+    ol li {
+      counter-increment: section;
+    }
+
+    ul {
+      display: flex;
+      gap: var(--space-s);
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      inline-size: fit-content;
+      min-block-size: var(--size-target);
+      color: var(--color-text-muted);
+      text-decoration: none;
+
+      &:hover,
+      &[aria-current] {
+        color: var(--color-text);
+      }
+    }
+
+    ol a::before {
+      content: "[" counter(section, decimal-leading-zero) "]\a0" / "";
+    }
+  }
+</style>
