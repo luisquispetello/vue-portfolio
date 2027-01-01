@@ -1,38 +1,29 @@
 {
-  "name": "portfolio-vue",
+  "name": "portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "lint:css": "stylelint \"src/**/*.{css,astro}\" --allow-empty-input",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@vueuse/head": "^2.0.0",
-    "@vueuse/motion": "^2.1.0",
-    "assemble-core": "^0.31.0",
-    "base": "^3.0.0",
-    "base-cli": "^0.5.0",
-    "base-options": "^0.6.0",
-    "braces": "^3.0.2",
-    "engine-base": "^1.0.0",
-    "expand-args": "^0.4.3",
-    "expand-object": "^0.4.2",
-    "flatted": "^3.3.1",
-    "lodash": "^4.17.21",
-    "micromatch": "^4.0.5",
-    "pinia": "^2.1.7",
-    "question-cache": "^0.7.0",
-    "set-value": "^4.1.0",
-    "templates": "^1.2.9",
-    "update": "^0.7.4",
-    "vue": "^3.4.27",
-    "vue-gtag": "^2.0.1",
-    "vue-router": "^4.3.2"
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.5"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.0.4",
-    "vite": "^5.2.11"
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "postcss-html": "^2.0.1",
+    "stylelint": "^18.3.0",
+    "stylelint-config-html": "^2.0.0",
+    "stylelint-config-standard": "^41.1.0",
+    "typescript": "^6.0.3"
   }
 }
