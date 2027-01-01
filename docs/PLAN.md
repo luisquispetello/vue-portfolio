@@ -131,7 +131,7 @@ Hay dos niveles: primitivos con el valor y semánticos con el uso. Los component
 - **Añadidos míos:** 16,5, 21 y 34 px no están en tu Figma. Hacen falta para los casos y para que los párrafos largos no se lean a 13 px.
 - **Contraste:** `#767a80` sobre el fondo da 4,53:1, justo por encima del mínimo de 4,5:1. No debe oscurecerse más.
 - **Fuente:** recortada a Expanded, pesos 200 a 400 y latín, pesa 36 KB en lugar de 100 KB. La licencia de [Mona Sans](https://github.com/github/mona-sans) reserva el nombre «Mona», así que la versión recortada necesita otro; propongo «LQ Sans».
-- **Alineación:** tu Figma recorta el texto a la altura de mayúscula. En CSS es `text-box: trim-both cap alphabetic`, que Firefox aún no admite; allí habrá unos píxeles más de aire.
+- **Alineación:** tu Figma recorta el texto a la altura de mayúscula. En CSS es `text-box: trim-both cap alphabetic`, que Firefox ya admite en la versión 162. En versiones sin soporte habrá unos píxeles más de aire.
 
 ### Componentes
 
@@ -286,6 +286,17 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 > Construye la home con los componentes de la guía de estilo, móvil primero, siguiendo la tabla de rejilla. HTML semántico y sin animaciones. Usa contenido de prueba en los dos idiomas.
 
 **Cierre:** a 1440 px coincide con el Figma. Funciona a 360, 768 y 1920 px, con teclado y con zoom al 200 %.
+
+**Estado, 1 de enero de 2027:** código terminado y probado en Chromium y Firefox. Falta que apruebes la home.
+
+**Decisiones tomadas o cambiadas en esta fase:**
+
+- **Imágenes:** recuadros grises del tamaño final hasta confirmar las licencias del cristal y del retrato.
+- **Textos:** los del Figma, traducidos. «Sobre mí» es provisional y el estado laboral no aparece.
+- **`IndexNav`:** componente añadido; `SideIndex` y `MobileMenu` comparten el mismo índice.
+- **«Ver proyecto»:** es texto, no enlace, hasta que existan los casos de la fase 4.
+- **`Hotkey`:** no aparece en la home hasta que el atajo funcione, en la fase 5.
+- **Idiomas:** el selector va abajo a la izquierda en escritorio y dentro del menú en móvil. El Figma no lo define.
 
 ### 4. Contenido y casos de estudio
 
