@@ -1,0 +1,22 @@
+---
+interface Props {
+  as?: "h2" | "h3" | "p";
+}
+
+const { as: Tag = "h2" } = Astro.props;
+---
+
+<Tag class="section-label"><slot /></Tag>
+
+<style>
+  @layer components {
+    .section-label {
+      font-size: var(--text-label);
+      text-box: trim-both cap alphabetic;
+
+      &::before {
+        content: "// " / "";
+      }
+    }
+  }
+</style>

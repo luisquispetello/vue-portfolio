@@ -1,0 +1,109 @@
+---
+interface Item {
+  label: string;
+  value: string;
+  href?: string;
+}
+
+interface Props {
+  items: Item[];
+  /** inline: valor junto a la etiqueta. stacked: valor debajo. split: valor al otro extremo. */
+  variant?: "inline" | "stacked" | "split";
+}
+
+const { items, variant = "inline" } = Astro.props;
+---
+
+<dl class:list={["meta-list", variant]}>
+  {
+    items.map(({ label, value, href }) => (
+      <div class="row">
+        <dt>{label}</dt>
+        <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  @layer components {
+    .meta-list {
+      display: grid;
+      gap: var(--space-xs);
+      font-size: var(--text-label);
+    }
+
+    .row {
+      display: flex;
+      gap: var(--space-s);
+    }
+
+    dd {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Recortar un valor con enlace le quitaría altura al objetivo táctil */
+    dt,
+    dd:not(:has(a)) {
+      text-box: trim-both cap alphabetic;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--size-target);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .inline dt {
+      flex: 0 0 var(--size-meta-label);
+    }
+
+    .inline dd::before {
+      content: "[ " / "";
+    }
+
+    .inline dd::after {
+      content: " ]" / "";
+    }
+
+    :is(.stacked, .split) dt::before {
+      content: "[" / "";
+    }
+
+    :is(.stacked, .split) dt::after {
+      content: "]" / "";
+    }
+
+    .stacked {
+      gap: var(--space-m);
+    }
+
+    .stacked .row {
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-inline-size: var(--size-measure);
+    }
+
+    .stacked dt {
+      color: var(--color-text-muted);
+    }
+
+    /* Las filas ya miden 24 px por los enlaces */
+    .split {
+      gap: 0;
+    }
+
+    .split .row {
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 var(--space-s);
+    }
+  }
+</style>

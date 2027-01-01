@@ -1,0 +1,29 @@
+---
+interface Props {
+  keys: string[];
+}
+
+const { keys } = Astro.props;
+---
+
+<kbd class="hotkey">{keys.map((key) => <kbd class="key">{key}</kbd>)}</kbd>
+
+<style>
+  @layer components {
+    .hotkey {
+      display: inline-flex;
+      gap: var(--space-3xs);
+      font-size: var(--text-label);
+    }
+
+    .key {
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: var(--size-target);
+      min-block-size: var(--size-target);
+      padding-inline: var(--space-3xs);
+      border: var(--border-thin) solid var(--color-border);
+      line-height: var(--leading-display);
+    }
+  }
+</style>
