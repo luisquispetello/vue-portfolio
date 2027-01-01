@@ -1,0 +1,82 @@
+---
+import DisplayText from "./DisplayText.astro";
+import MetaList from "./MetaList.astro";
+import type { Dictionary } from "../i18n/en";
+
+interface Props {
+  t: Dictionary["work"];
+  project: Dictionary["work"]["projects"][number];
+}
+
+const { t, project } = Astro.props;
+---
+
+<article class="project">
+  <div class="row">
+    <div class="cover">
+      <DisplayText as="h3">{project.title}</DisplayText>
+      <div class="image"></div>
+    </div>
+    <div class="details">
+      <MetaList
+        variant="stacked"
+        items={[
+          { label: t.role, value: project.role },
+          { label: t.date, value: project.date },
+          { label: t.description, value: project.description },
+        ]}
+      />
+      <p class="view">{t.viewProject}</p>
+    </div>
+  </div>
+</article>
+
+<style>
+  @layer components {
+    .project {
+      container-type: inline-size;
+    }
+
+    .row {
+      display: grid;
+      gap: var(--space-m) var(--grid-gutter);
+    }
+
+    .cover {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .image {
+      aspect-ratio: 4 / 3;
+      background: var(--color-placeholder);
+    }
+
+    .details {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+      justify-content: space-between;
+    }
+
+    .view {
+      text-box: trim-both cap alphabetic;
+      text-transform: uppercase;
+    }
+
+    /* Con dos columnas iguales, la segunda cae en la columna 9 de la rejilla */
+    @container (width >= 40rem) {
+      .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .details {
+        grid-area: 1 / 1;
+      }
+
+      .cover {
+        grid-area: 1 / 2;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,269 @@
+---
+import { dictionaries, type Locale } from "../i18n";
+import Base from "../layouts/Base.astro";
+import DisplayText from "./DisplayText.astro";
+import MetaList from "./MetaList.astro";
+import MobileMenu from "./MobileMenu.astro";
+import ProjectRow from "./ProjectRow.astro";
+import SectionLabel from "./SectionLabel.astro";
+import SideIndex from "./SideIndex.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = dictionaries[lang];
+---
+
+<Base lang={lang} title={t.siteTitle}>
+  <Fragment slot="header">
+    <SideIndex lang={lang} />
+    <MobileMenu lang={lang} />
+  </Fragment>
+
+  <div class="grid">
+    <div class="content">
+      <section class="subgrid hero" id="home">
+        <div class="hero-title">
+          <DisplayText as="h1">{t.hero.title}</DisplayText>
+        </div>
+        <div class="full status">
+          <p class="muted">{t.hero.status}</p>
+          <MetaList items={t.hero.meta} />
+        </div>
+      </section>
+
+      <section class="subgrid work" id="work" aria-labelledby="work-label">
+        <div class="full">
+          <SectionLabel id="work-label">{t.sections.work}</SectionLabel>
+        </div>
+        {
+          t.work.projects.map((project) => (
+            <div class="full">
+              <ProjectRow t={t.work} project={project} />
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="subgrid values" id="values" aria-labelledby="values-label">
+        <div class="first titled">
+          <SectionLabel id="values-label">{t.sections.values}</SectionLabel>
+          <DisplayText>
+            {
+              t.values.words.map(({ text, lang: wordLang }) => (
+                <span class="word" lang={wordLang}>
+                  {text}
+                </span>
+              ))
+            }
+          </DisplayText>
+        </div>
+        <div class="second crystal"></div>
+        <p class="second">{t.values.text}</p>
+      </section>
+
+      <section class="subgrid about" id="about" aria-labelledby="about-label">
+        <div class="first titled">
+          <SectionLabel id="about-label">{t.sections.about}</SectionLabel>
+          <p>{t.about.text}</p>
+        </div>
+      </section>
+
+      <section
+        class="subgrid contact"
+        id="contact"
+        aria-labelledby="contact-label"
+      >
+        <div class="first titled">
+          <SectionLabel id="contact-label">{t.sections.contact}</SectionLabel>
+          <div class="contact-title">
+            <DisplayText>{t.contact.title}</DisplayText>
+          </div>
+        </div>
+        <div class="second portrait"></div>
+        <div class="first links">
+          <MetaList
+            variant="split"
+            items={[
+              {
+                label: t.contact.email,
+                value: "luisquispetello@gmail.com",
+                href: "mailto:luisquispetello@gmail.com",
+              },
+              {
+                label: "instagram",
+                value: "instagram.com/luisquispetello",
+                href: "https://instagram.com/luisquispetello",
+              },
+              {
+                label: "linkedin",
+                value: "linkedin.com/in/luisquispetello",
+                href: "https://linkedin.com/in/luisquispetello",
+              },
+            ]}
+          />
+        </div>
+        <div class="full closing">
+          <DisplayText size="giant">{t.contact.closing}</DisplayText>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  @layer components {
+    .content {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    .hero-title,
+    .full,
+    .first,
+    .second {
+      grid-column: 1 / -1;
+    }
+
+    .muted {
+      color: var(--color-text-muted);
+      text-box: trim-both cap alphabetic;
+    }
+
+    .hero {
+      align-content: start;
+      row-gap: var(--space-2xl);
+      padding-block: var(--space-2xl);
+    }
+
+    .status {
+      display: grid;
+      gap: var(--space-m);
+    }
+
+    .work {
+      row-gap: var(--space-xl);
+      padding-block: var(--space-l);
+    }
+
+    .titled {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-m);
+      align-content: start;
+    }
+
+    .word {
+      display: block;
+    }
+
+    .values {
+      row-gap: var(--space-m);
+      padding-block: var(--space-xl) var(--space-m);
+    }
+
+    .crystal {
+      aspect-ratio: 2 / 3;
+      background: var(--color-placeholder);
+    }
+
+    .about {
+      padding-block: var(--space-2xl);
+    }
+
+    .contact {
+      row-gap: var(--space-l);
+      padding-block: var(--space-s);
+    }
+
+    .contact-title {
+      max-inline-size: var(--size-measure);
+    }
+
+    .portrait {
+      aspect-ratio: 1;
+      background: var(--color-placeholder);
+    }
+
+    .closing {
+      padding-block-start: var(--space-2xl);
+      text-align: end;
+    }
+
+    @media (width >= 40rem) {
+      .first {
+        grid-column: 1 / span calc(var(--grid-columns) / 2);
+      }
+
+      .second {
+        grid-column: span calc(var(--grid-columns) / 2) / -1;
+      }
+
+      .values .first {
+        align-self: end;
+        padding-block-end: var(--space-l);
+      }
+
+      .values {
+        row-gap: var(--space-xs);
+      }
+
+      .contact {
+        grid-template-rows: auto 1fr;
+        row-gap: 0;
+      }
+
+      .contact .first {
+        grid-row: 1;
+      }
+
+      .contact .links {
+        grid-row: 1;
+        align-self: end;
+      }
+
+      .portrait {
+        grid-row: 1;
+      }
+
+      .closing {
+        align-self: end;
+      }
+    }
+
+    @media (width >= 64rem) {
+      .content {
+        grid-column: 5 / -1;
+      }
+
+      .hero-title {
+        grid-column: 1 / span 6;
+      }
+
+      .first {
+        grid-column: 1 / span 4;
+      }
+
+      .second {
+        grid-column: span 4 / -1;
+      }
+
+      .hero,
+      .contact {
+        min-block-size: 100svb;
+      }
+
+      .hero {
+        row-gap: var(--space-3xl);
+        padding-block-start: calc(var(--size-index-offset) + var(--space-2xs));
+      }
+
+      .values {
+        padding-block-start: 0;
+      }
+    }
+  }
+</style>
