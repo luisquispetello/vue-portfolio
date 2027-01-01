@@ -1,0 +1,37 @@
+@layer base {
+  body {
+    min-block-size: 100svb;
+    background: var(--color-bg) url("../assets/noise.png") 0 0 /
+      var(--noise-size);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    font-weight: var(--weight-text);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-text);
+    overflow-wrap: break-word;
+    image-rendering: pixelated;
+
+    @media (forced-colors: active) {
+      background-image: none;
+    }
+  }
+
+  img {
+    image-rendering: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  ::selection {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+}

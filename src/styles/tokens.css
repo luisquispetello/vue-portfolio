@@ -1,0 +1,91 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* Primitivos: color */
+    --ink-950: #0b0c0e;
+    --ink-500: #767a80;
+    --bone-100: #f5f4f0;
+    --bone-400: #afab9d;
+    --bone-100-a10: rgb(245 244 240 / 10%);
+
+    /* Semánticos: color */
+    --color-bg: var(--ink-950);
+    --color-text: var(--bone-100);
+    --color-text-muted: var(--ink-500);
+    --color-focus: var(--bone-100);
+    --color-border: var(--bone-100);
+    --color-grid: var(--bone-100-a10);
+    --gradient-display: linear-gradient(
+      95deg,
+      var(--bone-100) 33%,
+      var(--bone-400)
+    );
+
+    /* Tipografía: base 13 px, razón áurea */
+    --font-sans: var(--font-lq-sans);
+    --text-label: 0.8125rem; /* 13 */
+    --text-body: 1.034rem; /* 16,5: medio paso */
+    --text-lead: 1.314rem; /* 21 */
+    --text-title: 2.127rem; /* 34 */
+    --text-display: clamp(2.127rem, 1.6875rem + 1.95vw, 3.442rem); /* 34 a 55 */
+    --text-giant: clamp(3.605rem, 1.5rem + 8.35vw, 9.011rem); /* 58 a 144 */
+    --leading-display: 1;
+    --leading-text: 1.45;
+    --tracking-giant: -0.04em;
+    --weight-giant: 200;
+    --weight-display: 300;
+    --weight-text: 400;
+
+    /* El degradado solo pinta dentro de la caja: margen para los rasgos descendentes */
+    --display-bleed: 0.25em;
+
+    /* Espacio: 8 px por Fibonacci, con 4 y 12 para ajustes finos */
+    --space-3xs: 0.25rem; /* 4 */
+    --space-2xs: 0.5rem; /* 8 */
+    --space-xs: 0.75rem; /* 12 */
+    --space-s: 1rem; /* 16 */
+    --space-m: 1.5rem; /* 24 */
+    --space-l: 2.5rem; /* 40 */
+    --space-xl: 4rem; /* 64 */
+    --space-2xl: 6.5rem; /* 104 */
+    --space-3xl: 10.5rem; /* 168 */
+
+    /* Medidas */
+    --size-target: 1.5rem; /* 24: objetivo táctil mínimo */
+    --size-meta-label: 6.375rem; /* 102 */
+    --size-measure: 21.25rem; /* 340: párrafo a 13 px */
+    --border-thin: 1px;
+    --focus-width: 2px;
+    --focus-offset: 4px;
+
+    /* Rejilla */
+    --grid-columns: 4;
+    --grid-gutter: var(--space-s);
+    --grid-margin: var(--space-s);
+
+    /* Ruido del fondo: 256 granos de 1,5 px */
+    --noise-size: 384px;
+
+    /* Movimiento */
+    --duration-fast: 160ms;
+    --duration-base: 260ms;
+    --duration-slow: 420ms;
+    --duration-reveal: 680ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (width >= 40rem) {
+    :root {
+      --grid-columns: 6;
+    }
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --grid-columns: 12;
+    }
+  }
+}
