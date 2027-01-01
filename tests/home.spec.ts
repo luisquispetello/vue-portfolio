@@ -82,6 +82,8 @@ for (const { path, lang, menu, other } of pages) {
       await page.keyboard.press("Tab");
       await expect(page.locator(".skip-link")).toBeFocused();
       await page.keyboard.press("Tab");
+      await expect(page.locator(".bar .home")).toBeFocused();
+      await page.keyboard.press("Tab");
       await expect(button).toBeFocused();
 
       await page.keyboard.press("Enter");

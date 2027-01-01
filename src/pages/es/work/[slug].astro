@@ -1,0 +1,13 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import CaseStudy from "../../../layouts/CaseStudy.astro";
+import { getWorkPaths } from "../../../utils/work";
+
+export const getStaticPaths = () => getWorkPaths("es");
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { work, next } = Astro.props;
+---
+
+<CaseStudy lang="es" work={work} next={next} />

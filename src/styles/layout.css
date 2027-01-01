@@ -11,4 +11,17 @@
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
   }
+
+  /* Contenido de la página, a la derecha del índice fijo */
+  .content {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  @media (width >= 64rem) {
+    .content {
+      grid-column: 5 / -1;
+    }
+  }
 }

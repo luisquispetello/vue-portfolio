@@ -12,6 +12,8 @@ const values: Value[] = [
 
 export const en = {
   siteTitle: "Luis Quispe Tello | Portfolio",
+  siteDescription:
+    "Portfolio of Luis Quispe Tello, a product designer in Pamplona focused on design systems.",
   name: "Luis Quispe Tello",
   jobTitle: "Designer",
   skipToContent: "Skip to content",
@@ -41,36 +43,24 @@ export const en = {
     date: "Date",
     description: "Description",
     viewProject: "View project",
-    // Contenido de prueba: en la fase 4 sale de la colección `work`.
-    projects: [
-      {
-        title: "Project number #1097",
-        role: "Product Designer",
-        date: "27 09 2020",
-        description:
-          "TaskFlow is a fictional project management app that helps small teams organize tasks, track progress, and collaborate in one place.",
-      },
-      {
-        title: "Project number #966",
-        role: "Product Designer",
-        date: "27 09 2020",
-        description:
-          "TaskFlow is a fictional project management app that helps small teams organize tasks, track progress, and collaborate in one place.",
-      },
-    ],
+    overview: "Overview",
+    problem: "Problem",
+    decision: "Decision",
+    result: "Result",
+    next: "Next project",
   },
   values: {
     words: values,
     text: "These are my core design values, and I strive to imbue them in all of the work I do. I’ve always been making things and inventing ways to improve my surroundings. Solving a tangible need with a beautiful solution is a practice I love and resides in my core. Collaborating with a team to create a far better outcome than otherwise possible alone gives me energy. I like thinking big, working fast, yet carefully, holistically, long-term, sustainably, cross-functionally, zooming out on company strategy, and zooming in on details. I’m always improving, growing, and executing to the highest standard possible. All while achieving a larger mission, connecting my work to something deeper, tethered to improving the world, leaving it better than when I began.",
   },
   about: {
-    // Provisional: falta la biografía real (docs/PLAN.md, antes de la fase 4).
-    text: "Placeholder text. The final biography will go here.",
+    text: "I have a background in bespoke tailoring. I worked for two years as an apprentice in Madrid, where I learned meticulous craftsmanship and how to adapt quickly. In my free time I train weightlifting and research my family’s genealogy.",
   },
   contact: {
     title: "Currently working at WellDone",
     email: "email",
     closing: "Say hello!",
+    portraitAlt: "Luis sewing a garment by hand in a tailor’s workshop.",
   },
 };
 

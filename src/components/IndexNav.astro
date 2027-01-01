@@ -2,20 +2,28 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { dictionaries, localeNames, type Locale } from "../i18n";
 
-interface Props {
-  lang: Locale;
+export interface IndexItem {
+  id: string;
+  label: string;
 }
 
-const { lang } = Astro.props;
+interface Props {
+  lang: Locale;
+  /** Secciones de la página. */
+  items: IndexItem[];
+  /** Ruta sin idioma, para enlazar la misma página en el otro. */
+  path?: string;
+}
+
+const { lang, items, path = "" } = Astro.props;
 const t = dictionaries[lang];
-const sections = Object.entries(t.sections);
 const locales = Object.entries(localeNames) as [Locale, string][];
 ---
 
 <nav class="sections" aria-label={t.sectionsLabel}>
   <ol role="list">
     {
-      sections.map(([id, label]) => (
+      items.map(({ id, label }) => (
         <li>
           <a href={`#${id}`}>{label}</a>
         </li>
@@ -29,7 +37,7 @@ const locales = Object.entries(localeNames) as [Locale, string][];
       locales.map(([locale, name]) => (
         <li>
           <a
-            href={getRelativeLocaleUrl(locale)}
+            href={getRelativeLocaleUrl(locale, path)}
             hreflang={locale}
             lang={locale}
             aria-current={locale === lang ? "true" : undefined}

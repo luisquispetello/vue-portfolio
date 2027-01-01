@@ -1,26 +1,33 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { dictionaries, type Locale } from "../i18n";
-import IndexNav from "./IndexNav.astro";
+import IndexNav, { type IndexItem } from "./IndexNav.astro";
 
 interface Props {
   lang: Locale;
+  items: IndexItem[];
+  path?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, items, path } = Astro.props;
 ---
 
 <div class="side-index">
   <div class="identity">
-    <p>LUIS.RUN</p>
+    <p><a class="home" href={getRelativeLocaleUrl(lang)}>LUIS.RUN</a></p>
     <p class="job">{dictionaries[lang].jobTitle}</p>
   </div>
-  <IndexNav lang={lang} />
+  <IndexNav lang={lang} items={items} path={path} />
 </div>
 
 <style>
   @layer components {
     .side-index {
       display: none;
+    }
+
+    .home {
+      text-decoration: none;
     }
 
     .job {
