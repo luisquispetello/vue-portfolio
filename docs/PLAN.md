@@ -304,6 +304,19 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 
 **Cierre:** hay un caso real completo en los dos idiomas.
 
+**Estado, 1 de enero de 2027:** código terminado, con dos casos reales en los dos idiomas: Sartorial Class y Confejas. Falta que apruebes los casos y sus textos.
+
+**Decisiones tomadas o cambiadas en esta fase:**
+
+- **Contenido:** textos e imágenes de la web en Vue, con el inglés corregido y traducido al español.
+- **Fecha:** obligatoria en el esquema, pero admite `null` a propósito. Faltan las dos.
+- **Etiquetas:** fuera del esquema, porque ninguna página las usa.
+- **Confidencial:** un caso confidencial sale en la home sin enlace ni imagen, y no genera página.
+- **Vídeos de Loom:** como enlace, sin incrustar, para no cargar código ni rastreo de terceros.
+- **Imágenes:** AVIF con WebP de reserva.
+- **«Sobre mí»:** adaptado de la biografía de la web en Vue. El retrato es la foto del taller de sastrería.
+- **Traducciones:** `src/utils/work.ts` detiene el build si a un caso le falta un idioma.
+
 ### 5. Movimiento y detalles
 
 > Consulta las guías motion, scrollspy y cross-document-transitions. Añade, en este orden y en commits separados: marcador del índice, hover y foco, entrada del titular, transición de la home al caso, movimiento leve del cristal y rejilla con Shift+G. Cada mejora debe degradar bien donde no haya soporte.
@@ -332,8 +345,10 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 - [x] Home en móvil: se resuelve directamente en código, en la fase 3.
 - [x] Página de un caso: se resuelve directamente en código, en la fase 4.
 - [ ] Rediseñar el menú móvil; el actual funciona, pero no convence. Antes de la fase 5.
-- [ ] Elegir dos o tres proyectos reales y comprobar qué es confidencial. Antes de la fase 4.
-- [ ] Escribir tu biografía y tu estado laboral. Antes de la fase 4.
+- [x] Elegir dos o tres proyectos reales: Sartorial Class y Confejas, ya públicos en la web en Vue.
+- [ ] Indicar el año de cada proyecto.
+- [ ] Elegir la imagen del cristal o un sustituto con licencia. Antes de la fase 6.
+- [ ] Revisar la biografía y decidir si se menciona el estado laboral. Antes de la fase 6.
 - [ ] Confirmar que Shift+G muestra la rejilla; lo deduzco del Figma. Antes de la fase 5.
 - [x] Pasar el WSL a Ubuntu 24.04 para poder ejecutar Playwright. Antes de la fase 2.
 - [ ] Listar las URL de la web actual que quieras conservar. La web en Vue tiene `/sartorial-class`, `/confejas` y `/projects`, que redirige a `/`. Antes de la fase 6.
