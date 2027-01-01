@@ -1,0 +1,283 @@
+---
+import Base from "../layouts/Base.astro";
+import DisplayText from "../components/DisplayText.astro";
+import Hotkey from "../components/Hotkey.astro";
+import MetaList from "../components/MetaList.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+
+const colors = [
+  "--color-bg",
+  "--color-text",
+  "--color-text-muted",
+  "--color-grid",
+  "--gradient-display",
+];
+const sizes = [
+  "--text-label",
+  "--text-body",
+  "--text-lead",
+  "--text-title",
+  "--text-display",
+  "--text-giant",
+];
+const spaces = ["3xs", "2xs", "xs", "s", "m", "l", "xl", "2xl", "3xl"].map(
+  (step) => `--space-${step}`,
+);
+const motion = [
+  "--duration-fast",
+  "--duration-base",
+  "--duration-slow",
+  "--duration-reveal",
+  "--ease-out",
+];
+const columns = Array.from({ length: 12 }, (_, index) => index + 1);
+---
+
+<Base lang="en" title="Style guide | Luis Quispe Tello" noindex>
+  <div class="guide">
+    <div class="grid">
+      <div class="full"><DisplayText as="h1">Style guide</DisplayText></div>
+    </div>
+
+    <section class="grid">
+      <div class="aside"><SectionLabel>colors</SectionLabel></div>
+      <ul class="body swatches" role="list">
+        {
+          colors.map((token) => (
+            <li>
+              <div class="swatch" style={`--sample: var(${token})`} />
+              <code>{token}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="grid">
+      <div class="aside"><SectionLabel>type</SectionLabel></div>
+      <ul class="body stack" role="list">
+        {
+          sizes.map((token) => (
+            <li>
+              <code class="muted">{token}</code>
+              <p class="type-sample" style={`--sample: var(${token})`}>
+                Say hello!
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="grid">
+      <div class="aside"><SectionLabel>space</SectionLabel></div>
+      <ul class="body stack" role="list">
+        {
+          spaces.map((token) => (
+            <li class="space">
+              <code>{token}</code>
+              <div class="bar" style={`--sample: var(${token})`} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="stack">
+      <div class="grid">
+        <div class="full"><SectionLabel>grid</SectionLabel></div>
+      </div>
+      <div class="grid columns" data-testid="grid">
+        {columns.map((column) => <div class="column">{column}</div>)}
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="aside"><SectionLabel>motion tokens</SectionLabel></div>
+      <ul class="body stack" role="list">
+        {
+          motion.map((token) => (
+            <li>
+              <code>{token}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="grid">
+      <div class="aside"><SectionLabel>DisplayText</SectionLabel></div>
+      <div class="body">
+        <DisplayText>
+          Hello there, I’m a designer who cares about making beautiful things
+          that help people.
+        </DisplayText>
+      </div>
+      <div class="full end"><DisplayText size="giant">Say hello!</DisplayText></div>
+    </section>
+
+    <section class="grid">
+      <div class="aside"><SectionLabel>SectionLabel</SectionLabel></div>
+      <div class="body"><SectionLabel as="p">works</SectionLabel></div>
+    </section>
+
+    <section class="grid">
+      <div class="aside"><SectionLabel>MetaList</SectionLabel></div>
+      <div class="body stack wide">
+        <h3 class="muted">inline</h3>
+        <MetaList
+          items={[
+            { label: "Role", value: "Product Designer" },
+            { label: "Focus", value: "Design Systems" },
+            { label: "Location", value: "Pamplona" },
+          ]}
+        />
+        <h3 class="muted">stacked</h3>
+        <MetaList
+          variant="stacked"
+          items={[
+            { label: "Role", value: "Product Designer" },
+            {
+              label: "Description",
+              value:
+                "TaskFlow is a fictional project management app that helps small teams organize tasks, track progress, and collaborate in one place.",
+            },
+          ]}
+        />
+        <h3 class="muted">split</h3>
+        <MetaList
+          variant="split"
+          items={[
+            {
+              label: "instagram",
+              value: "instagram.com/luisquispetello",
+              href: "https://instagram.com/luisquispetello",
+            },
+            {
+              label: "linkedin",
+              value: "linkedin.com/in/luisquispetello",
+              href: "https://linkedin.com/in/luisquispetello",
+            },
+          ]}
+        />
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="aside"><SectionLabel>Hotkey</SectionLabel></div>
+      <div class="body"><Hotkey keys={["Shift", "G"]} /></div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  @layer components {
+    .guide {
+      display: grid;
+      gap: var(--space-2xl);
+      padding-block: var(--space-xl);
+    }
+
+    section {
+      row-gap: var(--space-l);
+    }
+
+    .full,
+    .aside,
+    .body {
+      grid-column: 1 / -1;
+    }
+
+    .stack {
+      display: grid;
+      gap: var(--space-m);
+    }
+
+    .muted {
+      color: var(--color-text-muted);
+    }
+
+    .end {
+      text-align: end;
+    }
+
+    code {
+      font-family: inherit;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-m) var(--grid-gutter);
+    }
+
+    .swatch {
+      block-size: var(--space-2xl);
+      margin-block-end: var(--space-2xs);
+      border: var(--border-thin) solid var(--color-grid);
+      background: var(--sample);
+      forced-color-adjust: none;
+    }
+
+    .type-sample {
+      font-size: var(--sample);
+      font-weight: var(--weight-display);
+      line-height: var(--leading-text);
+    }
+
+    .space {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+
+    .space code {
+      flex: 0 0 var(--size-meta-label);
+    }
+
+    .bar {
+      inline-size: var(--sample);
+      block-size: var(--space-2xs);
+      background: var(--color-text);
+      forced-color-adjust: none;
+    }
+
+    .column {
+      padding-block: var(--space-l);
+      background: var(--color-grid);
+      text-align: center;
+    }
+
+    .column:nth-child(n + 5) {
+      display: none;
+    }
+
+    @media (width >= 40rem) {
+      .column:nth-child(n + 5) {
+        display: block;
+      }
+
+      .column:nth-child(n + 7) {
+        display: none;
+      }
+    }
+
+    @media (width >= 64rem) {
+      .aside {
+        grid-column: 1 / 5;
+      }
+
+      .body {
+        grid-column: 5 / 11;
+      }
+
+      .wide {
+        grid-column: 5 / 9;
+      }
+
+      .column:nth-child(n + 7) {
+        display: block;
+      }
+    }
+  }
+</style>

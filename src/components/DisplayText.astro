@@ -1,0 +1,36 @@
+---
+interface Props {
+  as?: "h1" | "h2" | "h3" | "p";
+  size?: "display" | "giant";
+}
+
+const { as: Tag = "p", size = "display" } = Astro.props;
+---
+
+<Tag class:list={["display-text", size]}><slot /></Tag>
+
+<style>
+  @layer components {
+    .display-text {
+      margin-block: calc(var(--display-bleed) * -1);
+      padding-block: var(--display-bleed);
+      background: var(--gradient-display) text;
+      color: transparent;
+      font-size: var(--text-display);
+      font-weight: var(--weight-display);
+      line-height: var(--leading-display);
+      text-box: trim-both cap alphabetic;
+      text-wrap: balance;
+
+      &::selection {
+        color: var(--color-bg);
+      }
+    }
+
+    .giant {
+      font-size: var(--text-giant);
+      font-weight: var(--weight-giant);
+      letter-spacing: var(--tracking-giant);
+    }
+  }
+</style>

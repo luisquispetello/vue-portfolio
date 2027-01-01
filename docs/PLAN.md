@@ -209,6 +209,10 @@ He probado la instalación en una carpeta vacía. La deja en `.agents/skills`, u
 | `AGENTS.md` | Tus reglas de tokens, componentes, movimiento y código | Fase 1; ya está redactado |
 | [MCP de Astro](https://docs.astro.build/en/guides/build-with-ai/) | Documentación de Astro al día | Fase 1 |
 | MCP de Figma | Leer el diseño desde OpenCode | Opcional |
+| `transitions-dev` | Recetas de transiciones, solo como referencia. Su licencia impide subirla al repositorio | Fase 5; ya instalada |
+| `fix-layout-shift`, de Emil Kowalski | Encontrar y corregir saltos de diseño | Fase 3; ya instalada |
+| `improve-animations`, de Emil Kowalski | Revisar el movimiento y que se pueda interrumpir | Instalar en la fase 5 |
+| `web-design-guidelines`, de Vercel | Revisión final de interfaz | Instalar en la fase 6 |
 
 El MCP de Astro se añade en `opencode.json`. Esta es la forma de [OpenCode 2](https://opencode.ai/docs/mcp-servers.md). La [página de Astro](https://docs.astro.build/en/guides/build-with-ai/) muestra la anterior, con el servidor directamente dentro de `mcp`:
 
@@ -265,6 +269,18 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 
 **Cierre:** apruebas la guía de estilo comparándola con el Figma. Ningún componente contiene valores sueltos de color, tamaño o duración.
 
+**Estado, 1 de enero de 2027:** fase cerrada, con la guía de estilo aprobada.
+
+**Decisiones tomadas o cambiadas en esta fase:**
+
+- **Fuente:** `LQSans.woff2` pesa 29 KB. Se genera con `scripts/subset-font.py`. El eje óptico está fijado en 20, el de la «Mona Sans Expanded» que usa el Figma; con otro valor cambian los anchos.
+- **Degradado:** 95° desde el 33 %, medido en el Figma. El del plan era 105° desde el inicio.
+- **Ruido:** medido en el Figma, cubre el 1,15 % de los píxeles y los aclara un 3 %. Es una imagen de 1 KB.
+- **`MetaList`:** tres variantes, `inline`, `stacked` y `split`. Las filas con enlace miden 24 px.
+- **`Hotkey`:** solo visual y de 24 px de alto. El botón y el atajo llegan en la fase 5.
+- **Valores sueltos:** Stylelint los rechaza fuera de `tokens.css`.
+- **Pruebas:** la guía de estilo comprueba contraste, posición de la rejilla, desbordes y saltos al cargar la fuente.
+
 ### 3. Home estática
 
 > Construye la home con los componentes de la guía de estilo, móvil primero, siguiendo la tabla de rejilla. HTML semántico y sin animaciones. Usa contenido de prueba en los dos idiomas.
@@ -302,7 +318,8 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 ## Lo que tienes que decidir o preparar
 
 - [x] Inglés en `/` y español en `/es/`. Confirmado el 29 de diciembre de 2026.
-- [ ] Dibujar la home en móvil y la página de un caso, o iterarlas directamente en código. Antes de las fases 3 y 4.
+- [x] Home en móvil: se resuelve directamente en código, en la fase 3.
+- [ ] Dibujar la página de un caso o iterarla en código. Antes de la fase 4.
 - [ ] Elegir dos o tres proyectos reales y comprobar qué es confidencial. Antes de la fase 4.
 - [ ] Escribir tu biografía y tu estado laboral. Antes de la fase 4.
 - [ ] Confirmar que Shift+G muestra la rejilla; lo deduzco del Figma. Antes de la fase 5.
