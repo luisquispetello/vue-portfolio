@@ -239,12 +239,12 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 
 **Cierre:** la vista previa carga `/` y `/es/`, y la web actual sigue intacta.
 
-**Estado, 30 de diciembre de 2026:** código terminado y comprobado en local. Cierre pendiente:
+**Estado, 1 de enero de 2027:** fase cerrada.
 
 - [x] `astro check`, Stylelint, el build y Playwright con axe pasan en los dos idiomas.
-- [x] La web en Vue sigue publicada y `main` no ha cambiado.
-- [ ] Subir `astro` y la etiqueta `vue-final` a GitHub.
-- [ ] Abrir el PR en borrador y comprobar `/` y `/es/` en la vista previa de Netlify.
+- [x] La web en Vue sigue publicada. En `main` solo ha cambiado `.nvmrc`.
+- [x] Subir `astro` y la etiqueta `vue-final` a GitHub.
+- [x] Abrir el PR en borrador ([#3](https://github.com/luisquispetello/vue-portfolio/pull/3)) y comprobar `/` y `/es/` en la vista previa de Netlify.
 
 **Decisiones tomadas o cambiadas en esta fase:**
 
@@ -256,7 +256,8 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 - **Rutas:** siempre con barra final (`trailingSlash: "always"`).
 - **Stylelint:** ya impide `!important`, los selectores por id y más de un nivel de nesting. La regla contra valores sueltos se añade en la fase 2, con los tokens.
 - **Fuente:** se conserva solo `MonaSansVF[wdth,wght,opsz].woff2`, para recortarla en la fase 2. El resto de fuentes e imágenes está en `vue-final`.
-- **Entorno local:** Playwright 1.66 no admite Ubuntu 20.04; hay que pasar el WSL a Ubuntu 24.04.
+- **Entorno local:** WSL con Ubuntu 24.04, porque Playwright 1.66 no admite la 20.04.
+- **Node:** `astro` mantiene la 24. `main` fija la 22.24.0 para la web en Vue.
 
 ### 2. Tokens, tipografía y guía de estilo
 
@@ -305,6 +306,6 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 - [ ] Elegir dos o tres proyectos reales y comprobar qué es confidencial. Antes de la fase 4.
 - [ ] Escribir tu biografía y tu estado laboral. Antes de la fase 4.
 - [ ] Confirmar que Shift+G muestra la rejilla; lo deduzco del Figma. Antes de la fase 5.
-- [ ] Pasar el WSL a Ubuntu 24.04 para poder ejecutar Playwright. Antes de la fase 2.
+- [x] Pasar el WSL a Ubuntu 24.04 para poder ejecutar Playwright. Antes de la fase 2.
 - [ ] Listar las URL de la web actual que quieras conservar. La web en Vue tiene `/sartorial-class`, `/confejas` y `/projects`, que redirige a `/`. Antes de la fase 6.
 - [ ] Decidir si se mantiene Google Analytics. La web en Vue lo usa y la nueva no lo incluye. Antes de la fase 6.
