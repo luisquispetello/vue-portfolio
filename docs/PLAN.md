@@ -265,6 +265,18 @@ Cada fase es una sesión nueva de OpenCode, una rama corta y una vista previa de
 
 **Cierre:** apruebas la guía de estilo comparándola con el Figma. Ningún componente contiene valores sueltos de color, tamaño o duración.
 
+**Estado, 1 de enero de 2027:** código terminado. Falta que apruebes la guía de estilo.
+
+**Decisiones tomadas o cambiadas en esta fase:**
+
+- **Fuente:** `LQSans.woff2` pesa 29 KB. Se genera con `scripts/subset-font.py`. El eje óptico está fijado en 20, el de la «Mona Sans Expanded» que usa el Figma; con otro valor cambian los anchos.
+- **Degradado:** 95° desde el 33 %, medido en el Figma. El del plan era 105° desde el inicio.
+- **Ruido:** medido en el Figma, cubre el 1,15 % de los píxeles y los aclara un 3 %. Es una imagen de 1 KB.
+- **`MetaList`:** tres variantes, `inline`, `stacked` y `split`. Las filas con enlace miden 24 px.
+- **`Hotkey`:** solo visual y de 24 px de alto. El botón y el atajo llegan en la fase 5.
+- **Valores sueltos:** Stylelint los rechaza fuera de `tokens.css`.
+- **Pruebas:** la guía de estilo comprueba contraste, posición de la rejilla, desbordes y saltos al cargar la fuente.
+
 ### 3. Home estática
 
 > Construye la home con los componentes de la guía de estilo, móvil primero, siguiendo la tabla de rejilla. HTML semántico y sin animaciones. Usa contenido de prueba en los dos idiomas.
